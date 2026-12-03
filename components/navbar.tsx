@@ -88,8 +88,9 @@ export function Navbar() {
             variant="ghost"
             size="icon"
             className="md:hidden"
-            aria-label="Open menu"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -98,7 +99,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-border/60 px-4 py-3 md:hidden">
+        <div id="mobile-navigation" className="border-t border-border/60 px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1">
             {visibleLinks.map((link) => (
               <Link
