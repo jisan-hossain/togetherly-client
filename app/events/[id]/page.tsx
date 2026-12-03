@@ -112,7 +112,7 @@ function EventDetails() {
       <div className="mx-auto w-full max-w-3xl px-4 py-20 text-center">
         <h1 className="text-2xl font-semibold">Event not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {error ?? "This event may have been removed."}
+          {error ?? "This event may have been removed, or the link is incorrect."}
         </p>
         <Link href="/events" className={`${buttonVariants({ variant: "outline" })} mt-6`}>
           Back to events
