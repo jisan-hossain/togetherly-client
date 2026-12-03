@@ -4,7 +4,8 @@ Togetherly is a social development events platform for grassroots action: cleanu
 plantation days, donation rounds, skill shares, and community meetups. This app is the
 Next.js client for the Togetherly Express API in `../backend`.
 
-**Live URL:** https://togetherly.example.com _(placeholder — replace when deployed)_
+***Live URL:** https://togetherly-client-green.vercel.app  
+**API URL:** https://togetherly-server-three.vercel.app
 
 ## Features
 
