@@ -65,6 +65,6 @@ event and booking data. A local MongoDB instance is required for authentication.
 - **Server API URL:** https://api.togetherly.example.com _(placeholder — replace with your deployed backend)_
 
 Set `NEXT_PUBLIC_API_URL` to the deployed API URL, `BETTER_AUTH_URL` to the deployed client
-URL, and add both origins to the backend CORS/`CLIENT_URL` configuration. Keep
-`BETTER_AUTH_SECRET`, `MONGODB_URI`, and the Google OAuth credentials in the host's secret
-manager, never in the repository.
+URL, and set the backend's `CLIENT_URL` to that same client origin so CORS and JWKS
+verification line up. Keep `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the Google OAuth
+credentials in the host's secret manager, never in the repository.
