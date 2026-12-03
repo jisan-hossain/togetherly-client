@@ -47,7 +47,20 @@ real values; never commit `.env.local`.
 Better Auth publishes its JWKS at `/api/auth/jwks`; the backend verifies tokens against
 `${BETTER_AUTH_URL}` (via its `CLIENT_URL`), so both values must point at the same origin.
 
-## Scripts
+## Project Structure & Scripts
+
+```text
+app/
+  page.tsx              Home (hero, stats, upcoming events, community, digest)
+  events/               Browse, detail ([id]), create, and manage routes
+  joined-events/        Authenticated My bookings
+  login/ register/      Better Auth sign-in and sign-up
+  api/auth/[...all]/    Better Auth route handler (sessions, JWKS, tokens)
+components/             Shared UI: navbar, user menu, event card/form,
+                        home sections, newsletter, theme toggle, protected
+components/ui/          shadcn/Base UI primitives (button, dialog, input, …)
+lib/                    API client, auth client/config, types, formatting
+```
 
 ```bash
 npm install          # install dependencies
@@ -69,3 +82,19 @@ Set `NEXT_PUBLIC_API_URL` to the deployed API URL, `BETTER_AUTH_URL` to the depl
 URL, and set the backend's `CLIENT_URL` to that same client origin so CORS and JWKS
 verification line up. Keep `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the Google OAuth
 credentials in the host's secret manager, never in the repository.
+
+## Verification Checklist
+
+- [ ] **Sign up** with name, email, optional photo URL, and a password of at least 6
+      characters containing upper and lowercase letters; a success toast appears.
+- [ ] **Log in** with email/password or Google; the navbar shows your avatar, and the
+      dropdown exposes Create Event, Manage Events, Joined Events, and Logout.
+- [ ] **Browse** `/events`: only future events appear, sorted soonest-first; event-type
+      tabs, search, empty states, and View buttons work.
+- [ ] **Create** an event with title, description, type, thumbnail URL, location, and a
+      future date; it appears in Manage Events and on the browse page.
+- [ ] **Join** from `/events/[id]` while signed in; the button changes to Joined, My
+      bookings lists the event, and Leave removes it.
+- [ ] **Reload** `/joined-events` and `/events/manage` while signed in; session, bookings,
+      and owned events persist.
+- [ ] **Verify** `npm run typecheck` and `npm run build` both pass.
