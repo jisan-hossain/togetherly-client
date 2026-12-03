@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { CalendarDays, Home, LogOut, Menu, PlusCircle, Ticket, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
@@ -12,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/events", label: "Events", icon: CalendarDays },
+  { href: "/events", label: "Upcoming Events", icon: CalendarDays },
   { href: "/joined-events", label: "My bookings", icon: Ticket, protected: true },
-  { href: "/events/manage", label: "Manage", icon: PlusCircle, protected: true },
+  { href: "/events/manage", label: "Manage Events", icon: PlusCircle, protected: true },
 ];
 
 export function Navbar() {
@@ -27,6 +28,7 @@ export function Navbar() {
 
   async function signOut() {
     await authClient.signOut();
+    toast.success("Signed out");
     setOpen(false);
     router.push("/");
     router.refresh();
@@ -66,7 +68,11 @@ export function Navbar() {
               <Link href="/events/create" className={buttonVariants({ size: "sm" })}>
                 <PlusCircle className="size-3.5" /> Create event
               </Link>
-              <UserMenu name={session.user.name} email={session.user.email} />
+              <UserMenu
+                name={session.user.name}
+                email={session.user.email}
+                image={session.user.image}
+              />
             </div>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">

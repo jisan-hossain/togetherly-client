@@ -1,14 +1,19 @@
-export const CATEGORIES = [
+export const EVENT_TYPES = [
+  "Cleanup",
+  "Plantation",
+  "Donation",
+  "Education",
+  "Health",
   "Community",
-  "Outdoors",
-  "Learning",
-  "Music",
-  "Wellness",
-  "Food",
+  "Fundraiser",
+  "Other",
 ] as const;
 
-export type Category = (typeof CATEGORIES)[number];
+/** Backwards-compatible alias used by older imports. */
+export const CATEGORIES = EVENT_TYPES;
+
+export type EventType = (typeof EVENT_TYPES)[number];
 
 export function categoryOf(value?: string | null): string {
-  return value?.trim() || "Other";
+  return value?.trim() || "Community";
 }

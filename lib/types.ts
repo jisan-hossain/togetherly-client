@@ -8,6 +8,7 @@ export type Event = {
   imageUrl?: string | null;
   category?: string | null;
   creatorId: string;
+  creatorEmail?: string;
   createdAt?: string;
 };
 

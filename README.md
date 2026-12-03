@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Togetherly
 
 **Togetherly** is a community-driven social development event management platform where neighbors and volunteers can discover upcoming local initiatives, host future-dated social service events, join events, and manage their own hosted plans.
@@ -18,3 +19,36 @@
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, `next-themes`, `sonner`
 - **Authentication:** Better Auth (MongoDB Adapter + JWT)
 - **Backend:** Express.js, TypeScript, MongoDB / Mongoose
+=======
+# Togetherly — Frontend
+
+Togetherly is a social development events platform for grassroots action: cleanup drives,
+plantation days, donation rounds, skill shares, and community meetups.
+
+**Live URL:** https://togetherly.example.com _(placeholder — replace when deployed)_
+
+## Features
+
+- Browse upcoming social-impact events, filtered by event type and sorted soonest-first.
+- Email/password and Google sign-in via Better Auth, with JWT access to the Express API.
+- Create events with title, description, event type, thumbnail, location, capacity, and a future date.
+- Join and leave events with one click; every booking appears in My bookings across reloads.
+- Host tools: edit or delete only the events you created, with creator ownership enforced server-side.
+- Light and night themes powered by next-themes, with an emerald/teal accent palette.
+
+## Stack
+
+- Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
+- Better Auth (`mongodbAdapter`, `jwt()` + `jwtClient()`)
+- Sonner toasts
+
+## Run locally
+
+```bash
+npm install
+cp .env.local.example .env.local   # fill in Better Auth + MongoDB + Google values
+npm run dev                        # http://localhost:3000
+```
+
+The API lives in the separate `../backend` project (default `http://localhost:4000`).
+>>>>>>> bb10cd4 (Update client changes for Togetherly)

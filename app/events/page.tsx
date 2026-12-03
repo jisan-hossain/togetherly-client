@@ -62,7 +62,7 @@ export default function EventsPage() {
             Upcoming events
           </h1>
           <p className="text-muted-foreground">
-            Soonest first. Filter by focus area or search for something specific.
+            Soonest first. Filter by event type or search for something specific.
           </p>
         </div>
         <Link href="/events/create" className={buttonVariants()}>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,17 +27,23 @@ export default function LoginPage() {
 
     if (authError) {
       setError(authError.message ?? "Could not sign in");
+      toast.error(authError.message ?? "Could not sign in");
       setLoading(false);
       return;
     }
 
+    toast.success("Welcome back");
     router.push("/events");
     router.refresh();
   }
 
   async function signInWithGoogle() {
     setError(null);
-    await authClient.signIn.social({ provider: "google", callbackURL: "/events" });
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/events",
+    });
+    if (error) toast.error(error.message ?? "Google sign-in failed");
   }
 
   return (

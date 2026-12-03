@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { ArrowLeft, CalendarDays, Check, MapPin, Users } from "lucide-react";
+import { toast } from "sonner";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Check,
+  MapPin,
+  Settings2,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import { EventImage } from "@/components/event-image";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -22,6 +31,7 @@ function EventDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [joined, setJoined] = useState(false);
 
   useEffect(() => {
@@ -59,12 +69,31 @@ function EventDetails() {
     setError(null);
 
     try {
-      await apiFetch(`/api/events/${params.id}/join`, { method: "POST" }, true);
+      await apiFetch(`/api/events/${params.id}/join`, {
+        method: "POST",
+      }, true);
       setJoined(true);
+      toast.success("You're in — added to My bookings");
     } catch (err) {
       setError((err as Error).message);
     } finally {
       setJoining(false);
+    }
+  }
+
+  async function leave() {
+    if (!session) return;
+    setLeaving(true);
+    setError(null);
+
+    try {
+      await apiFetch(`/api/events/${params.id}/join`, { method: "DELETE" }, true);
+      setJoined(false);
+      toast.success("Removed from My bookings");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLeaving(false);
     }
   }
 
@@ -129,6 +158,11 @@ function EventDetails() {
           <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <MapPin className="size-4 text-primary" /> {event.location}
           </p>
+          {event.creatorEmail ? (
+            <p className="text-xs text-muted-foreground">
+              Hosted by <span className="font-medium text-foreground">{event.creatorEmail}</span>
+            </p>
+          ) : null}
         </CardHeader>
         <CardContent className="space-y-6 px-6 pb-7 pt-4">
           <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
@@ -141,33 +175,51 @@ function EventDetails() {
             </p>
           )}
 
-          <div className="flex flex-wrap gap-2 border-t border-border/60 pt-5">
-            {isOwner ? (
+          <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-5">
+            {joined ? (
               <>
-                <Link href="/events/manage" className={buttonVariants()}>
-                  Manage this event
+                <Link href="/joined-events" className={buttonVariants()}>
+                  <Check className="size-4" /> Joined — view in My bookings
                 </Link>
-                <Link href="/events/manage" className={buttonVariants({ variant: "outline" })}>
-                  Edit details
-                </Link>
+                <Button variant="outline" onClick={leave} disabled={leaving}>
+                  {leaving ? "Leaving…" : "Leave"}
+                </Button>
               </>
-            ) : joined ? (
-              <Link href="/joined-events" className={buttonVariants()}>
-                <Check className="size-4" /> Joined — view in My bookings
-              </Link>
             ) : session ? (
               <Button onClick={join} disabled={joining}>
-                {joining ? "Joining…" : "Join event"}
+                <UserPlus className="size-4" />
+                {joining ? "Joining…" : "Join Event"}
               </Button>
             ) : (
               <Link href="/login" className={buttonVariants()}>
-                Log in to join
+                <UserPlus className="size-4" /> Log in to Join Event
               </Link>
             )}
+
+            {isOwner && (
+              <>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground">
+                  You&apos;re hosting
+                </span>
+                <Link
+                  href="/events/manage"
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  <Settings2 className="size-4" /> Manage event
+                </Link>
+              </>
+            )}
+
             <Link href="/joined-events" className={buttonVariants({ variant: "ghost" })}>
               My bookings
             </Link>
           </div>
+
+          {!isOwner && (
+            <p className="text-xs text-muted-foreground">
+              Only the event creator can edit or delete this event from Manage Events.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

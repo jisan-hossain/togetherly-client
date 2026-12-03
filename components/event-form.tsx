@@ -130,7 +130,7 @@ export function EventForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="category">Category</Label>
+          <Label htmlFor="category">Event Type</Label>
           <select
             id="category"
             value={category}
@@ -148,7 +148,7 @@ export function EventForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
 
       <div className="space-y-2">
         <Label htmlFor="imageUrl">
-          Cover image URL <span className="text-muted-foreground">(optional)</span>
+          Thumbnail Image URL <span className="text-muted-foreground">(optional)</span>
         </Label>
         <Input
           id="imageUrl"

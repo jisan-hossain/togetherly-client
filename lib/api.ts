@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
@@ -29,10 +30,21 @@ export async function apiFetch<T>(
     headers.set("authorization", `Bearer ${await getJwt()}`);
   }
 
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  } catch {
+    toast.error("Can't reach the Togetherly API right now.");
+    throw new Error("Network error — please try again");
+  }
+
   if (res.status === 204) return undefined as T;
 
   const data = (await res.json().catch(() => ({}))) as { message?: string };
-  if (!res.ok) throw new Error(data.message ?? "Something went wrong");
+  if (!res.ok) {
+    const message = data.message ?? "Something went wrong";
+    toast.error(message);
+    throw new Error(message);
+  }
   return data as T;
 }

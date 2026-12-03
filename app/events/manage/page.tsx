@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Pencil, Trash2 } from "lucide-react";
 import { EventForm } from "@/components/event-form";
 import { EventImage } from "@/components/event-image";
@@ -42,12 +43,14 @@ function ManageContent() {
     );
     setEvents((current) => current.map((event) => (event._id === id ? updated : event)));
     setEditing(null);
+    toast.success("Event updated");
   }
 
   async function remove(id: string) {
     try {
       await apiFetch(`/api/events/${id}`, { method: "DELETE" }, true);
       setEvents((current) => current.filter((event) => event._id !== id));
+      toast.success("Event deleted");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -86,14 +89,24 @@ function ManageContent() {
           <Skeleton className="h-28 w-full" />
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border p-12 text-center">
-          <p className="font-medium">You haven&apos;t hosted anything yet</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Your events will appear here once you create one.
+        <div className="rounded-2xl border border-dashed border-border p-10 text-center sm:p-12">
+          <p className="font-medium">No hosted events under this account</p>
+          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Only events created by the currently signed-in account appear here. If you
+            hosted events from another account, sign in with that account to edit or
+            delete them.
           </p>
-          <Link href="/events/create" className={`${buttonVariants({ size: "sm" })} mt-4`}>
-            Create your first event
-          </Link>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <Link href="/events/create" className={buttonVariants({ size: "sm" })}>
+              Create event
+            </Link>
+            <Link
+              href="/events"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              Browse upcoming events
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="space-y-4">

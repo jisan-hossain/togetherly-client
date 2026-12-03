@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,6 +15,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [photoURL, setPhotoURL] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -21,23 +23,50 @@ export default function RegisterPage() {
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
+
+    const passwordProblem =
+      password.length < 6
+        ? "Password must be at least 6 characters"
+        : !/[a-z]/.test(password)
+          ? "Password needs at least one lowercase letter"
+          : !/[A-Z]/.test(password)
+            ? "Password needs at least one uppercase letter"
+            : null;
+
+    if (passwordProblem) {
+      setError(passwordProblem);
+      toast.error(passwordProblem);
+      return;
+    }
+
     setLoading(true);
 
-    const { error: authError } = await authClient.signUp.email({ name, email, password });
+    const { error: authError } = await authClient.signUp.email({
+      name,
+      email,
+      password,
+      ...(photoURL.trim() ? { image: photoURL.trim() } : {}),
+    });
 
     if (authError) {
       setError(authError.message ?? "Could not create your account");
+      toast.error(authError.message ?? "Could not create your account");
       setLoading(false);
       return;
     }
 
+    toast.success("Account created");
     router.push("/events");
     router.refresh();
   }
 
   async function signInWithGoogle() {
     setError(null);
-    await authClient.signIn.social({ provider: "google", callbackURL: "/events" });
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/events",
+    });
+    if (error) toast.error(error.message ?? "Google sign-in failed");
   }
 
   return (
@@ -80,16 +109,29 @@ export default function RegisterPage() {
               />
             </div>
             <div className="space-y-2">
+              <Label htmlFor="photoURL">
+                Photo URL <span className="text-muted-foreground">(optional)</span>
+              </Label>
+              <Input
+                id="photoURL"
+                type="url"
+                autoComplete="photo"
+                value={photoURL}
+                onChange={(event) => setPhotoURL(event.target.value)}
+                placeholder="https://example.com/avatar.jpg"
+              />
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
                 autoComplete="new-password"
                 required
-                minLength={8}
+                minLength={6}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="At least 8 characters"
+                placeholder="At least 6 characters, upper + lowercase"
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}

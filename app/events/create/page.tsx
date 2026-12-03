@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { EventForm } from "@/components/event-form";
 import { Protected } from "@/components/protected";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +17,7 @@ export default function CreateEventPage() {
       { method: "POST", body: JSON.stringify(payload) },
       true,
     );
+    toast.success("Event created");
     router.push(`/events/${created._id}`);
     router.refresh();
   }

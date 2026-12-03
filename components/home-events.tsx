@@ -96,7 +96,7 @@ export function HomeStats() {
       label: "Upcoming events",
       value: loading ? "—" : String(upcoming.length),
     },
-    { label: "Focus areas", value: "6" },
+    { label: "Event types", value: "8" },
     { label: "Cost to join", value: "$0" },
     { label: "RSVPs per person", value: "1" },
   ];
