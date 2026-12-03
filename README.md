@@ -58,3 +58,13 @@ npm run typecheck    # generate route types and run tsc --noEmit
 
 Run the backend (`../backend`, default `http://localhost:4000`) alongside this app for
 event and booking data. A local MongoDB instance is required for authentication.
+
+## Deployment
+
+- **Live client URL:** https://togetherly.example.com _(placeholder — replace with your deployed frontend)_
+- **Server API URL:** https://api.togetherly.example.com _(placeholder — replace with your deployed backend)_
+
+Set `NEXT_PUBLIC_API_URL` to the deployed API URL, `BETTER_AUTH_URL` to the deployed client
+URL, and add both origins to the backend CORS/`CLIENT_URL` configuration. Keep
+`BETTER_AUTH_SECRET`, `MONGODB_URI`, and the Google OAuth credentials in the host's secret
+manager, never in the repository.
