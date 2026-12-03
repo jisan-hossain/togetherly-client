@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CalendarPlus, CalendarX2 } from "lucide-react";
 import { EventCard } from "@/components/event-card";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
 import { sortBySoonest } from "@/lib/format";
@@ -73,9 +76,19 @@ export function HomeUpcoming() {
 
   if (upcoming.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-        Nothing on the calendar yet — your event could be the first.
-      </p>
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-card/50 p-10 text-center">
+        <CalendarX2 className="size-8 text-muted-foreground" />
+        <div className="space-y-1">
+          <p className="font-medium">No upcoming events yet</p>
+          <p className="text-sm text-muted-foreground">
+            Nothing on the calendar right now. Check back soon, or host the first
+            plan for your neighborhood.
+          </p>
+        </div>
+        <Link href="/events/create" className={buttonVariants({ size: "sm" })}>
+          <CalendarPlus className="size-4" /> Create an event
+        </Link>
+      </div>
     );
   }
 

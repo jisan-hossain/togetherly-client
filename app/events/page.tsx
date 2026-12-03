@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CalendarPlus, Search } from "lucide-react";
+import { CalendarPlus, Search, SearchX } from "lucide-react";
 import { EventCard } from "@/components/event-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -121,17 +121,29 @@ export default function EventsPage() {
           {error}
         </p>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border p-12 text-center">
-          <p className="font-medium">
-            {events.length === 0 ? "No upcoming events yet" : "No events match those filters"}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {events.length === 0
-              ? "Be the first to put something on the calendar."
-              : "Try another category or clear the search."}
-          </p>
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-card/50 p-12 text-center">
+          <SearchX className="size-8 text-muted-foreground" />
+          <div className="space-y-1">
+            <p className="font-medium">
+              {events.length === 0
+                ? "No upcoming events yet"
+                : "No events match your search or filters"}
+            </p>
+            <p className="mx-auto max-w-md text-sm text-muted-foreground">
+              {events.length === 0
+                ? "Be the first to put something on the calendar — it only takes a minute."
+                : `Nothing matches ${
+                    [
+                      category !== "All" ? `the ${category} event type` : null,
+                      query.trim() ? `“${query.trim()}”` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" and ") || "your current filters"
+                  }. Try a different event type or search term.`}
+            </p>
+          </div>
           {events.length === 0 ? (
-            <Link href="/events/create" className={`${buttonVariants({ size: "sm" })} mt-4`}>
+            <Link href="/events/create" className={buttonVariants({ size: "sm" })}>
               Create an event
             </Link>
           ) : (
@@ -141,9 +153,9 @@ export default function EventsPage() {
                 setCategory("All");
                 setQuery("");
               }}
-              className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-4`}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
             >
-              Clear filters
+              Clear search &amp; filters
             </button>
           )}
         </div>
