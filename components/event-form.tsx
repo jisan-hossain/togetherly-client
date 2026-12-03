@@ -113,7 +113,7 @@ export function EventForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
             min={1}
             value={capacity}
             onChange={(event) => setCapacity(event.target.value)}
-            placeholder="20"
+            placeholder="e.g. 20 — leave blank for unlimited"
           />
         </div>
       </div>
