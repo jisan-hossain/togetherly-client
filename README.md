@@ -98,3 +98,21 @@ credentials in the host's secret manager, never in the repository.
 - [ ] **Reload** `/joined-events` and `/events/manage` while signed in; session, bookings,
       and owned events persist.
 - [ ] **Verify** `npm run typecheck` and `npm run build` both pass.
+
+## Troubleshooting
+
+- **Browser blocked by CORS** — the backend allows its `CLIENT_URL` (default
+  `http://localhost:3000`) plus `http://localhost:3000`. Set `CLIENT_URL` to the exact
+  origin you open in the browser, including protocol and port.
+- **API requests hit the wrong server** — set `NEXT_PUBLIC_API_URL` (default
+  `http://localhost:4000`) to the running Express API, then restart `npm run dev`.
+- **Auth redirects or cookies fail** — `BETTER_AUTH_URL` must match the browser origin, and
+  the backend's `CLIENT_URL` must match it too so JWKS verification succeeds. Google
+  sign-in also needs the authorized redirect URI `${BETTER_AUTH_URL}/api/auth/callback/google`.
+- **401s on private routes** — confirm you are signed in, the frontend and backend point at
+  the same Better Auth origin, and the backend can reach `${CLIENT_URL}/api/auth/jwks`.
+- **Auth or build errors about `BETTER_AUTH_SECRET`** — add a long random value to
+  `.env.local`; builds and the `auth` route need it.
+- **Mongo connection refused** — start MongoDB locally or point `MONGODB_URI` at Atlas.
+- **Port already in use** — stop the other process or run `npm run dev -- -p 3001` and
+  update `BETTER_AUTH_URL`/`CLIENT_URL` accordingly.
