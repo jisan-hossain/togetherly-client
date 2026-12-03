@@ -30,9 +30,10 @@ Next.js client for the Togetherly Express API in `../backend`.
 - Better Auth with the MongoDB adapter and the `jwt()` plugin
 - `next-themes` for light/dark mode; `sonner` for notifications
 
-## Environment variables
+## Environment Variables
 
-Copy `.env.local.example` to `.env.local` and fill in real values. Never commit `.env.local`.
+Client and Better Auth variables live in `.env.local`. Copy `.env.local.example` and fill in
+real values; never commit `.env.local`.
 
 | Variable                | Required | Purpose                                                        |
 | ----------------------- | -------- | -------------------------------------------------------------- |
