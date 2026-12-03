@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Togetherly
 
-## Getting Started
+**Togetherly** is a community-driven social development event management platform where neighbors and volunteers can discover upcoming local initiatives, host future-dated social service events, join events, and manage their own hosted plans.
 
-First, run the development server:
+- **Live Site:** [YOUR_LIVE_SITE_URL]
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Upcoming Social Events Discovery:** Browse future-dated community events sorted soonest-first with category filtering and search, while automatically excluding past events.
+- **Create & Manage Events:** Signed-in hosts can create events with title, description, event type, thumbnail image URL, location, and strict future-date validation, and edit or delete only their own hosted events.
+- **Event Details & Join Flow:** View full event details publicly and join or leave events with database persistence synced to **My bookings / Joined Events** across page reloads.
+- **Authentication & Protected Routes:** Supports email/password registration and login with password strength validation, Google sign-in, Better Auth + JWT session handling, toast notifications, and reload-safe private routes.
+- **Responsive Light & Night Theme:** Designed with a responsive layout, balanced emerald/teal accent palette, accessible navigation and profile menu, and seamless Light/Night mode switching.
+- **Community Showcase & Newsletter UI:** Includes a landing page with hero actions, impact stats, grassroots feature highlights, recent upcoming events, a community photo showcase, and a newsletter subscription section.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, `next-themes`, `sonner`
+- **Authentication:** Better Auth (MongoDB Adapter + JWT)
+- **Backend:** Express.js, TypeScript, MongoDB / Mongoose
